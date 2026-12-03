@@ -308,6 +308,20 @@ def href(out_path, target_abs_path):
     return os.path.relpath(target_abs_path, start=os.path.dirname(out_path))
 
 
+def page_href(out_path, target_abs_path):
+    """Link to another page without the .html ending, so the address bar
+    shows kraziz.com/cv instead of kraziz.com/cv.html, and plain
+    kraziz.com/ instead of kraziz.com/index.html. GitHub Pages serves
+    cv.html when someone visits /cv, so no extra files are needed."""
+    rel = href(out_path, target_abs_path)
+    if os.path.basename(rel) == "index.html":
+        folder = os.path.dirname(rel)
+        return folder + "/" if folder else "./"
+    if rel.endswith(".html"):
+        return rel[:-5]
+    return rel
+
+
 def build():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -372,7 +386,7 @@ def build():
         lang_links = [{
             "code": code,
             "label": STRINGS[code]["lang_label"],
-            "href": href(out_path, os.path.join(OUT_ROOT[code], rel_page)),
+            "href": page_href(out_path, os.path.join(OUT_ROOT[code], rel_page)),
             "active": code == lang,
         } for code in LANGS]
         return {
@@ -380,11 +394,11 @@ def build():
             "text_dir": TEXT_DIR[lang],
             "page_title": page_title, "page_description": page_description or SITE["description"],
             "css_href": href(out_path, os.path.join(OUT, "static", "css", "style.css")),
-            "home_href": href(out_path, os.path.join(out_root, "index.html")),
-            "cv_href": href(out_path, os.path.join(out_root, "cv.html")),
-            "math_href": href(out_path, os.path.join(out_root, "math.html")),
-            "physics_href": href(out_path, os.path.join(out_root, "physics.html")),
-            "music_href": href(out_path, os.path.join(out_root, "music.html")),
+            "home_href": page_href(out_path, os.path.join(out_root, "index.html")),
+            "cv_href": page_href(out_path, os.path.join(out_root, "cv.html")),
+            "math_href": page_href(out_path, os.path.join(out_root, "math.html")),
+            "physics_href": page_href(out_path, os.path.join(out_root, "physics.html")),
+            "music_href": page_href(out_path, os.path.join(out_root, "music.html")),
             "lang_links": lang_links,
         }
 
