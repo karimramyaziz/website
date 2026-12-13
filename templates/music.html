@@ -35,8 +35,10 @@
 
 <div class="group-heading">{{ S.improvisations_heading }}</div>
 {% if improvisations %}
+{% for group in improv_groups %}
+<div class="concert-year">{{ group.year }}</div>
 <ul class="concert-list improv-list">
-  {% for a in improvisations %}
+  {% for a in group.rows %}
   <li class="concert-row improv-row">
     <div class="concert-row-top">
       <span class="concert-date">{{ a.date }}</span>
@@ -57,6 +59,7 @@
   </li>
   {% endfor %}
 </ul>
+{% endfor %}
 {% else %}
 <p class="empty-state">{{ S.no_improvisations }}</p>
 {% endif %}

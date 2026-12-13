@@ -559,7 +559,14 @@ def build():
             "place": a["place"],
             "href": urllib.parse.quote(href(music_out, a["abs_path"])),
             "mime": AUDIO_MIME.get(a["ext"], ""),
+            "year": a["date_obj"].strftime("%Y") if a["date_obj"] else "",
         } for a in improvisations]
+        improv_groups = []
+        for a in improv_ctx:
+            y = a["year"] or "Undated"
+            if not improv_groups or improv_groups[-1]["year"] != y:
+                improv_groups.append({"year": y, "rows": []})
+            improv_groups[-1]["rows"].append(a)
 
         ctx = base_ctx(music_out, lang, "music", "music.html", page_title=S["music_title"], page_description=S["music_desc"])
         ctx.update({
@@ -569,6 +576,7 @@ def build():
             "concert_groups": concert_groups,
             "concert_count": len(concerts),
             "improvisations": improv_ctx,
+            "improv_groups": improv_groups,
             "concerts_given": concerts_given,
         })
         write(music_out, env.get_template("music.html").render(**ctx))
