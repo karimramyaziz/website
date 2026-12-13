@@ -83,7 +83,7 @@ STRINGS = {
     "en": {
         "lang_label": "EN", "other_lang_label": "FR",
         "site_tagline": "Boston University",
-        "home": "Home", "cv": "CV", "math_tab": "Mathematics", "physics_tab": "Physics", "music_tab": "Music",
+        "research_tab": "Research", "research_desc": "Posters and talks from my research in mathematics and physics.", "kinds": {"poster": "Poster", "talk": "Talk"}, "home": "Home", "cv": "CV", "math_tab": "Mathematics", "physics_tab": "Physics", "music_tab": "Music",
         "subject_label": {"math": "Mathematics", "physics": "Physics"},
         "subject_desc": {
             "math": "Course notes and projects from my math coursework and independent study.",
@@ -113,7 +113,7 @@ STRINGS = {
     "fr": {
         "lang_label": "FR", "other_lang_label": "EN",
         "site_tagline": "Université de Boston",
-        "home": "Accueil", "cv": "CV", "math_tab": "Mathématiques", "physics_tab": "Physique", "music_tab": "Musique",
+        "research_tab": "Recherche", "research_desc": "Affiches et exposés issus de mes recherches en mathématiques et en physique.", "kinds": {"poster": "Poster", "talk": "Exposé"}, "home": "Accueil", "cv": "CV", "math_tab": "Mathématiques", "physics_tab": "Physique", "music_tab": "Musique",
         "subject_label": {"math": "Mathématiques", "physics": "Physique"},
         "subject_desc": {
             "math": "Notes de cours et projets issus de mes études de mathématiques.",
@@ -143,7 +143,7 @@ STRINGS = {
     "de": {
         "lang_label": "DE",
         "site_tagline": "Boston University",
-        "home": "Startseite", "cv": "CV", "math_tab": "Mathematik", "physics_tab": "Physik", "music_tab": "Musik",
+        "research_tab": "Forschung", "research_desc": "Poster und Vorträge aus meiner Forschung in Mathematik und Physik.", "kinds": {"poster": "Poster", "talk": "Vortrag"}, "home": "Startseite", "cv": "CV", "math_tab": "Mathematik", "physics_tab": "Physik", "music_tab": "Musik",
         "subject_label": {"math": "Mathematik", "physics": "Physik"},
         "subject_desc": {
             "math": "Vorlesungsnotizen und Projekte aus meinem Mathematikstudium und eigenständigen Studien.",
@@ -173,7 +173,7 @@ STRINGS = {
     "ar": {
         "lang_label": "AR",
         "site_tagline": "جامعة بوسطن",
-        "home": "الرئيسية", "cv": "السيرة الذاتية", "math_tab": "الرياضيات", "physics_tab": "الفيزياء", "music_tab": "الموسيقى",
+        "research_tab": "البحث", "research_desc": "ملصقات ومحاضرات من أبحاثي في الرياضيات والفيزياء.", "kinds": {"poster": "ملصق", "talk": "محاضرة"}, "home": "الرئيسية", "cv": "السيرة الذاتية", "math_tab": "الرياضيات", "physics_tab": "الفيزياء", "music_tab": "الموسيقى",
         "subject_label": {"math": "الرياضيات", "physics": "الفيزياء"},
         "subject_desc": {
             "math": "ملاحظات دراسية ومشاريع من مقرراتي في الرياضيات ودراستي المستقلة.",
@@ -314,6 +314,31 @@ def translate_key(title, lang):
 
 
 AUDIO_MIME = {".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".wav": "audio/wav", ".aac": "audio/aac", ".ogg": "audio/ogg", ".flac": "audio/flac"}
+
+
+def read_research(folder):
+    """Research PDFs named DATE_KIND_PLACE_TITLE.pdf, e.g.
+    "2026-03-16_Talk_APS March Meeting, Denver_Non-Adiabatic Corrections to the Born-Oppenheimer Approximation in Classical Systems.pdf".
+    KIND is Poster or Talk (anything else is shown as typed). The title is kept exactly as typed."""
+    items = []
+    if not os.path.isdir(folder):
+        return items
+    for fname in sorted(os.listdir(folder)):
+        if not fname.lower().endswith(".pdf"):
+            continue
+        parts = os.path.splitext(fname)[0].split("_", 3)
+        date_obj = None
+        try:
+            date_obj = datetime.strptime(parts[0], "%Y-%m-%d")
+        except (ValueError, IndexError):
+            pass
+        if date_obj and len(parts) == 4:
+            kind, place, title = parts[1].strip(), parts[2].strip(), parts[3].strip()
+        else:
+            kind, place, title = "", "", os.path.splitext(fname)[0]
+        items.append({"fname": fname, "date_obj": date_obj, "kind": kind, "place": place, "title": title})
+    items.sort(key=lambda n: (n["date_obj"] is None, n["date_obj"] or datetime.min, n["title"]), reverse=True)
+    return items
 
 
 def read_recordings(yaml_path, out_covers_dir, content_music_dir):
@@ -464,11 +489,26 @@ def build():
             shutil.copy2(src, p["abs_path"])
         projects_by_subject[slug] = projects
 
-    # ---- CV PDF: single file, kept only as a download ----
-    cv_pdf_src = os.path.join(CONTENT, "cv.pdf")
-    cv_pdf_abs_path = os.path.join(OUT, "cv.pdf")
-    if os.path.exists(cv_pdf_src):
-        shutil.copy2(cv_pdf_src, cv_pdf_abs_path)
+    research = read_research(os.path.join(CONTENT, "research"))
+    for r in research:
+        r["abs_path"] = os.path.join(OUT, "research", r["fname"])
+        os.makedirs(os.path.dirname(r["abs_path"]), exist_ok=True)
+        shutil.copy2(os.path.join(CONTENT, "research", r["fname"]), r["abs_path"])
+
+    # ---- CV PDFs: content/cv.pdf (English), content/cv.fr.pdf, content/cv.de.pdf ----
+    # Each language's CV page links to its own PDF; a language without one
+    # falls back to the English cv.pdf.
+    cv_pdf_by_lang = {}
+    for lang_code in LANGS:
+        src = os.path.join(CONTENT, f"cv.{lang_code}.pdf")
+        if lang_code == "en" or not os.path.exists(src):
+            src = os.path.join(CONTENT, "cv.pdf")
+            dst = os.path.join(OUT, "cv.pdf")
+        else:
+            dst = os.path.join(OUT, f"cv.{lang_code}.pdf")
+        if os.path.exists(src):
+            shutil.copy2(src, dst)
+            cv_pdf_by_lang[lang_code] = dst
 
     # ---- Music: favorite recordings (YAML + cover images); concerts loaded per-language below ----
     music_content_dir = os.path.join(CONTENT, "music")
@@ -500,8 +540,7 @@ def build():
             "css_href": href(out_path, os.path.join(OUT, "static", "css", "style.css")) + "?v=" + CSS_VERSION,
             "home_href": page_href(out_path, os.path.join(out_root, "index.html")),
             "cv_href": page_href(out_path, os.path.join(out_root, "cv.html")),
-            "math_href": page_href(out_path, os.path.join(out_root, "math.html")),
-            "physics_href": page_href(out_path, os.path.join(out_root, "physics.html")),
+            "research_href": page_href(out_path, os.path.join(out_root, "research.html")),
             "music_href": page_href(out_path, os.path.join(out_root, "music.html")),
             "lang_links": lang_links,
         }
@@ -510,34 +549,34 @@ def build():
         S = STRINGS[lang]
         out_root = OUT_ROOT[lang]
 
-        # ---- subject tab pages ----
-        for subj in SUBJECTS:
-            slug = subj["slug"]
-            rel_page = f"{slug}.html"
-            out_path = os.path.join(out_root, rel_page)
-            label = S["subject_label"][slug]
+        # ---- Research tab (replaces the old Mathematics and Physics tabs) ----
+        rel_page = "research.html"
+        out_path = os.path.join(out_root, rel_page)
+        research_rows = [{
+            "date": r["date_obj"].strftime("%b %Y") if r["date_obj"] else "",
+            "title": r["title"],
+            "kind": S["kinds"].get(r["kind"].lower(), r["kind"]),
+            "place": r["place"],
+            "href": urllib.parse.quote(href(out_path, r["abs_path"])),
+        } for r in research]
+        # PDFs still in content/projects/<subject>/ and content/notes/<subject>/ are listed here too.
+        legacy_projects = [{"title": p["title"], "date": p["date"], "href": href(out_path, p["abs_path"])}
+                           for subj in SUBJECTS for p in projects_by_subject[subj["slug"]]]
+        notes = [{"title": n["title"], "date": n["date"], "href": href(out_path, n["abs_path"])}
+                 for subj in SUBJECTS for n in notes_by_subject[subj["slug"]]]
+        ctx = base_ctx(out_path, lang, "research", rel_page, page_title=S["research_tab"], page_description=S["research_desc"])
+        ctx.update({
+            "research_rows": research_rows,
+            "legacy_projects": legacy_projects,
+            "notes": notes,
+        })
+        write(out_path, env.get_template("research.html").render(**ctx))
 
-            notes = [{
-                "num": n["num"], "title": n["title"], "date": n["date"],
-                "href": href(out_path, n["abs_path"]),
-            } for n in notes_by_subject[slug]]
-
-            projects = [{
-                "num": p["num"], "title": p["title"], "date": p["date"],
-                "href": href(out_path, p["abs_path"]),
-            } for p in projects_by_subject[slug]]
-
-            ctx = base_ctx(out_path, lang, slug, rel_page, page_title=label, page_description=S["subject_desc"][slug])
-            ctx.update({
-                "eyebrow": label,
-                "subject_name": label,
-                "subject_description": S["subject_desc"][slug],
-                "notes": notes,
-                "projects": projects,
-                "no_notes_msg": S["no_notes"].format(slug=slug),
-                "no_projects_msg": S["no_projects"].format(slug=slug),
-            })
-            write(out_path, env.get_template("subject.html").render(**ctx))
+        # Old Mathematics / Physics addresses forward to the Research tab.
+        for old in ("math.html", "physics.html"):
+            old_path = os.path.join(out_root, old)
+            target = page_href(old_path, out_path)
+            write(old_path, f'<!DOCTYPE html><html><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0; url={target}"><link rel="canonical" href="{target}"><title>{S["research_tab"]}</title></head><body><a href="{target}">{S["research_tab"]}</a></body></html>')
 
         # ---- CV ----
         cv_out = os.path.join(out_root, "cv.html")
@@ -550,7 +589,7 @@ def build():
         ctx.update({
             "eyebrow": S['cv_eyebrow'],
             "cv_body_html": cv_body_html,
-            "cv_pdf_href": href(cv_out, cv_pdf_abs_path) if os.path.exists(cv_pdf_abs_path) else None,
+            "cv_pdf_href": href(cv_out, cv_pdf_by_lang[lang]) if lang in cv_pdf_by_lang else None,
         })
         write(cv_out, env.get_template("cv.html").render(**ctx))
 

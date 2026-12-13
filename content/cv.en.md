@@ -15,6 +15,7 @@
   <ul>
     <li>Grade Point Average: 3.89/4.00</li>
     <li>Relevant Coursework: Honors Vector Calculus, Honors Differential Equations, Honors Linear Algebra, Discrete Mathematics, Abstract Algebra I &amp; II, Real Analysis I &amp; II, Measure Theory, Topology, Algebraic Geometry, Differential Geometry, Algebraic Number Theory, Representation Theory, Classical Mechanics, Modern Physics, Electrodynamics I &amp; II, Quantum Physics I &amp; II, Introduction to Computer Science, Research Writing</li>
+    <li>Senior thesis in number theory (Iwasawa theory and <em>p</em>-adic analysis), supervised by Prof. Glenn Stevens, since September 2026</li>
     <li>Did an exchange with the University of Geneva in the spring semester of 2026</li>
   </ul>
 </div>
@@ -26,7 +27,8 @@
   </div>
   <div class="cv-role">French Baccalauréat with Mathematics and Physics-Chemistry Specialty</div>
   <ul>
-    <li>Grade Average: 18.26/20.00</li>
+    <li>Grade Average: 18.29/20.00</li>
+    <li>Highest honors (<em>Mention Très Bien avec les félicitations du jury</em>)</li>
     <li>Relevant Coursework: Mathematics, Physics, Chemistry, Programming, Elementary Statistics</li>
   </ul>
 </div>
@@ -41,7 +43,7 @@
   <div class="cv-role">Visiting Researcher, Supervisor: Prof. Alba Grassi</div>
   <ul>
     <li>Research project in mathematical physics and gauge theory.</li>
-    <li>Proved group-theoretic identities relating analytic square-integrable solutions of a deformation of the quantum harmonic oscillator to the Quantum Toda Lattice, an integrable system.</li>
+    <li>Proved group-theoretic identities relating analytic solutions of a deformation of the quantum harmonic oscillator to an integrable system (the Toda lattice).</li>
     <li>Investigating the convergence of functions in supersymmetric gauge theory, and studying their combinatorial properties in certain limits (Nekrasov&ndash;Shatashvili free energy).</li>
   </ul>
 </div>
@@ -71,6 +73,17 @@
 </div>
 
 ## Research
+
+<div class="cv-entry">
+  <div class="cv-entry-head">
+    <span class="cv-org">Boston University, Boston, MA, U.S.A.</span>
+    <span class="cv-date">October 2026</span>
+  </div>
+  <div class="cv-role">Poster Presentation, Undergraduate Research Opportunities Program (UROP)</div>
+  <ul>
+    <li>Presented a poster on research conducted at CERN under Prof. Grassi.</li>
+  </ul>
+</div>
 
 <div class="cv-entry">
   <div class="cv-entry-head">
@@ -144,6 +157,7 @@
 
 <div class="cv-skills">
   <div><span class="cv-skill-label">Computational</span>Python · Unix · LaTeX · Wolfram Mathematica</div>
-  <div><span class="cv-skill-label">Linguistic</span>English (<em>Native</em>) · French (<em>Native</em>) · Arabic (<em>Native</em>) · Spanish (<em>Fluent</em>) · German (<em>Elementary</em>)</div>
-  <div><span class="cv-skill-label">Extracurricular</span>Classical Music (<em>Pianist, Composer</em>) · Chess (<a href="https://ratings.fide.com/profile/54203961" target="_blank" rel="noopener">FIDE Profile</a>) · Soccer Player (<em>Right Forward</em>)</div>
+  <div><span class="cv-skill-label">Linguistic</span>English (<em>Native</em>) · Arabic (<em>Native</em>) · French (<em>Native</em>) · Spanish (<em>Fluent</em>) · German (<em>Elementary</em>)</div>
+  <div><span class="cv-skill-label">Music</span>Pianist and composer (classical music) · Performed at Symphony Hall (Boston) as a member of the Boston University Symphonic Chorus · Performed at Symphony Hall (Boston) as part of the Tanglewood Festival Chorus with the Boston Symphony Orchestra</div>
+  <div><span class="cv-skill-label">Extracurricular</span>Chess (<a href="https://ratings.fide.com/profile/54203961" target="_blank" rel="noopener">FIDE Profile</a>) · Soccer Player (<em>Right Forward</em>)</div>
 </div>

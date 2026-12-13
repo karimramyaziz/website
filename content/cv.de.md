@@ -15,6 +15,7 @@
   <ul>
     <li>Notendurchschnitt: 3.89/4.00</li>
     <li>Relevante Kurse: Honors Vektoranalysis, Honors Differentialgleichungen, Honors Lineare Algebra, Diskrete Mathematik, Abstrakte Algebra I &amp; II, Reelle Analysis I &amp; II, Maßtheorie, Topologie, Algebraische Geometrie, Differentialgeometrie, Algebraische Zahlentheorie, Darstellungstheorie, Klassische Mechanik, Moderne Physik, Elektrodynamik I &amp; II, Quantenphysik I &amp; II, Einführung in die Informatik, Wissenschaftliches Schreiben</li>
+    <li>Abschlussarbeit in Zahlentheorie (Iwasawa-Theorie und <em>p</em>-adische Analysis), betreut von Prof. Glenn Stevens, seit September 2026</li>
     <li>Austauschsemester an der Universität Genf im Frühjahrssemester 2026</li>
   </ul>
 </div>
@@ -26,7 +27,8 @@
   </div>
   <div class="cv-role">Französisches Baccalauréat mit Schwerpunkt Mathematik und Physik-Chemie</div>
   <ul>
-    <li>Notendurchschnitt: 18.26/20.00</li>
+    <li>Notendurchschnitt: 18.29/20.00</li>
+    <li>Höchste Auszeichnung (<em>Mention Très Bien avec les félicitations du jury</em>)</li>
     <li>Relevante Kurse: Mathematik, Physik, Chemie, Programmierung, Grundlagen der Statistik</li>
   </ul>
 </div>
@@ -41,7 +43,7 @@
   <div class="cv-role">Gastforscher, Betreuerin: Prof. Alba Grassi</div>
   <ul>
     <li>Forschungsprojekt in mathematischer Physik und Eichtheorie.</li>
-    <li>Beweis gruppentheoretischer Identitäten, die analytische quadratintegrierbare Lösungen einer Deformation des quantenharmonischen Oszillators mit dem Quanten-Toda-Gitter, einem integrablen System, in Verbindung bringen.</li>
+    <li>Beweis gruppentheoretischer Identitäten, die analytische Lösungen einer Deformation des quantenmechanischen harmonischen Oszillators mit einem integrablen System (dem Toda-Gitter) verbinden.</li>
     <li>Untersuchung der Konvergenz von Funktionen in supersymmetrischer Eichtheorie sowie ihrer kombinatorischen Eigenschaften in bestimmten Grenzfällen (Nekrasov&ndash;Shatashvili-freie Energie).</li>
   </ul>
 </div>
@@ -71,6 +73,17 @@
 </div>
 
 ## Forschung
+
+<div class="cv-entry">
+  <div class="cv-entry-head">
+    <span class="cv-org">Boston University, Boston, MA, USA</span>
+    <span class="cv-date">Oktober 2026</span>
+  </div>
+  <div class="cv-role">Posterpräsentation, Undergraduate Research Opportunities Program (UROP)</div>
+  <ul>
+    <li>Präsentation eines Posters über Forschung am CERN unter der Betreuung von Prof. Grassi.</li>
+  </ul>
+</div>
 
 <div class="cv-entry">
   <div class="cv-entry-head">
@@ -146,6 +159,7 @@
 
 <div class="cv-skills">
   <div><span class="cv-skill-label">EDV</span>Python · Unix · LaTeX · Wolfram Mathematica</div>
-  <div><span class="cv-skill-label">Sprachen</span>Englisch (<em>Muttersprache</em>) · Französisch (<em>Muttersprache</em>) · Arabisch (<em>Muttersprache</em>) · Spanisch (<em>fließend</em>) · Deutsch (<em>Elementarkenntnisse</em>)</div>
-  <div><span class="cv-skill-label">Außerschulisches Engagement</span>Klassische Musik (<em>Pianist, Komponist</em>) · Schach (<a href="https://ratings.fide.com/profile/54203961" target="_blank" rel="noopener">FIDE-Profil</a>) · Fußball (<em>Rechtsaußen</em>)</div>
+  <div><span class="cv-skill-label">Sprachen</span>Englisch (<em>Muttersprache</em>) · Arabisch (<em>Muttersprache</em>) · Französisch (<em>Muttersprache</em>) · Spanisch (<em>fließend</em>) · Deutsch (<em>Elementarkenntnisse</em>)</div>
+  <div><span class="cv-skill-label">Musik</span>Pianist und Komponist (klassische Musik) · Auftritte in der Symphony Hall (Boston) als Mitglied des Boston University Symphonic Chorus · Auftritte in der Symphony Hall (Boston) mit dem Tanglewood Festival Chorus und dem Boston Symphony Orchestra</div>
+  <div><span class="cv-skill-label">Außerschulisches Engagement</span>Schach (<a href="https://ratings.fide.com/profile/54203961" target="_blank" rel="noopener">FIDE-Profil</a>) · Fußball (<em>Rechtsaußen</em>)</div>
 </div>

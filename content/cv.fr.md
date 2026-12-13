@@ -15,6 +15,7 @@
   <ul>
     <li>Moyenne générale : 3.89/4.00</li>
     <li>Cours pertinents : Calcul vectoriel (honors), Équations différentielles (honors), Algèbre linéaire (honors), Mathématiques discrètes, Algèbre abstraite I &amp; II, Analyse réelle I &amp; II, Théorie de la mesure, Topologie, Géométrie algébrique, Géométrie différentielle, Théorie algébrique des nombres, Théorie des représentations, Mécanique classique, Physique moderne, Électrodynamique I &amp; II, Physique quantique I &amp; II, Introduction à l'informatique, Rédaction scientifique</li>
+    <li>Mémoire de fin d'études en théorie des nombres (théorie d'Iwasawa et analyse <em>p</em>-adique), sous la direction du Prof. Glenn Stevens, depuis septembre 2026</li>
     <li>Semestre d'échange à l'Université de Genève au semestre de printemps 2026</li>
   </ul>
 </div>
@@ -26,7 +27,8 @@
   </div>
   <div class="cv-role">Baccalauréat français, spécialités Mathématiques et Physique-Chimie</div>
   <ul>
-    <li>Moyenne : 18.26/20.00</li>
+    <li>Moyenne : 18.29/20.00</li>
+    <li>Mention Très Bien avec les félicitations du jury</li>
     <li>Cours pertinents : Mathématiques, Physique, Chimie, Programmation, Statistiques élémentaires</li>
   </ul>
 </div>
@@ -41,7 +43,7 @@
   <div class="cv-role">Chercheur invité, superviseure : Prof. Alba Grassi</div>
   <ul>
     <li>Projet de recherche en physique mathématique et théorie de jauge.</li>
-    <li>Démonstration d'identités théoriques des groupes reliant des solutions analytiques de carré intégrable d'une déformation de l'oscillateur harmonique quantique au réseau de Toda quantique, un système intégrable.</li>
+    <li>Démonstration d'identités de théorie des groupes reliant des solutions analytiques d'une déformation de l'oscillateur harmonique quantique à un système intégrable (le réseau de Toda).</li>
     <li>Étude de la convergence de fonctions en théorie de jauge supersymétrique, et de leurs propriétés combinatoires dans certaines limites (énergie libre de Nekrasov&ndash;Shatashvili).</li>
   </ul>
 </div>
@@ -71,6 +73,17 @@
 </div>
 
 ## Recherche
+
+<div class="cv-entry">
+  <div class="cv-entry-head">
+    <span class="cv-org">Université de Boston, Boston, MA, É.-U.</span>
+    <span class="cv-date">Octobre 2026</span>
+  </div>
+  <div class="cv-role">Présentation par affiche, Undergraduate Research Opportunities Program (UROP)</div>
+  <ul>
+    <li>Présentation d'une affiche sur des recherches menées au CERN sous la direction du Prof. Grassi.</li>
+  </ul>
+</div>
 
 <div class="cv-entry">
   <div class="cv-entry-head">
@@ -144,6 +157,7 @@
 
 <div class="cv-skills">
   <div><span class="cv-skill-label">Informatique</span>Python · Unix · LaTeX · Wolfram Mathematica</div>
-  <div><span class="cv-skill-label">Langues</span>Anglais (<em>natif</em>) · Français (<em>natif</em>) · Arabe (<em>natif</em>) · Espagnol (<em>courant</em>) · Allemand (<em>élémentaire</em>)</div>
-  <div><span class="cv-skill-label">Activités extrascolaires</span>Musique classique (<em>pianiste, compositeur</em>) · Échecs (<a href="https://ratings.fide.com/profile/54203961" target="_blank" rel="noopener">profil FIDE</a>) · Football (<em>attaquant droit</em>)</div>
+  <div><span class="cv-skill-label">Langues</span>Anglais (<em>natif</em>) · Arabe (<em>natif</em>) · Français (<em>natif</em>) · Espagnol (<em>courant</em>) · Allemand (<em>élémentaire</em>)</div>
+  <div><span class="cv-skill-label">Musique</span>Pianiste et compositeur (musique classique) · A chanté au Symphony Hall (Boston) au sein du Boston University Symphonic Chorus · A chanté au Symphony Hall (Boston) au sein du Tanglewood Festival Chorus avec le Boston Symphony Orchestra</div>
+  <div><span class="cv-skill-label">Activités extrascolaires</span>Échecs (<a href="https://ratings.fide.com/profile/54203961" target="_blank" rel="noopener">profil FIDE</a>) · Football (<em>attaquant droit</em>)</div>
 </div>

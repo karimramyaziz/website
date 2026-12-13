@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="../static/favicon.svg?v=e812559d">
+<link rel="icon" type="image/png" href="../static/favicon.png?v=e812559d">
+<script>
+(function () {
+  var month = new Date().getMonth(); // 0 = Jan ... 11 = Dec
+  var season;
+  if (month === 11 || month === 0 || month === 1) season = "winter";
+  else if (month >= 2 && month <= 4) season = "spring";
+  else if (month >= 5 && month <= 7) season = "summer";
+  else season = "fall";
+
+  var palettes = {
+    fall:   { accent: "#8B4049", hover: "#A85560", soft: "rgba(139, 64, 73, 0.10)" },   /* burgundy */
+    winter: { accent: "#4A6FA0", hover: "#6389BD", soft: "rgba(74, 111, 160, 0.10)" },  /* winter blue */
+    spring: { accent: "#4A7C59", hover: "#5F9970", soft: "rgba(74, 124, 89, 0.10)" },   /* forest green */
+    summer: { accent: "#C9A66B", hover: "#D9BC8C", soft: "rgba(201, 166, 107, 0.10)" }  /* Sahara sand */
+  };
+  var p = palettes[season];
+  var root = document.documentElement.style;
+  root.setProperty("--accent", p.accent);
+  root.setProperty("--accent-hover", p.hover);
+  root.setProperty("--accent-soft", p.soft);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forschung · Karim Ramy Aziz</title>
+<meta name="description" content="Poster und Vorträge aus meiner Forschung in Mathematik und Physik.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../static/css/style.css?v=e812559d">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body class="page-research">
+<div class="shell">
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="header-top-row">
+        <div>
+          <a class="site-title" href="./">Karim Ramy Aziz</a>
+          <span class="site-tag">Boston University</span>
+        </div>
+        <div class="lang-toggle">
+          
+          
+          <a href="../research">EN</a>
+          
+          <span class="lang-sep">/</span>
+          <a href="../fr/research">FR</a>
+          
+          <span class="lang-sep">/</span>
+          <span class="lang-current">DE</span>
+          
+        </div>
+      </div>
+    </div>
+    <div class="tabbar-wrap">
+      <nav class="tabbar">
+        <a href="./" class="">Startseite</a>
+        <a href="cv" class="">CV</a>
+        <a href="research" class="active">Forschung</a>
+        <a href="music" class="">Musik</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="panel">
+      
+
+<div class="intro-block">
+  <h1>Forschung</h1>
+  <p>Poster und Vorträge aus meiner Forschung in Mathematik und Physik.</p>
+</div>
+
+<div class="group-heading">Projekte</div>
+
+<ul class="concert-list">
+  
+  <li class="concert-row">
+    <div class="concert-row-top">
+      <span class="concert-date">Oct 2026</span>
+      <a class="concert-conductor" href="../research/2026-10-01_Poster_Boston%20University_Group-Theoretic%20Identities%20in%20Supersymmetric%20Gauge%20Theory.pdf" target="_blank" rel="noopener">Group-Theoretic Identities in Supersymmetric Gauge Theory<span class="pdf-badge">PDF</span></a>
+      <span class="concert-venue">Poster · Boston University</span>
+    </div>
+  </li>
+  
+  <li class="concert-row">
+    <div class="concert-row-top">
+      <span class="concert-date">Mar 2026</span>
+      <a class="concert-conductor" href="../research/2026-03-01_Talk_APS%20March%20Meeting%2C%20Denver_Non-Adiabatic%20Corrections%20to%20the%20Born-Oppenheimer%20Approximation%20in%20Classical%20Systems.pdf" target="_blank" rel="noopener">Non-Adiabatic Corrections to the Born-Oppenheimer Approximation in Classical Systems<span class="pdf-badge">PDF</span></a>
+      <span class="concert-venue">Vortrag · APS March Meeting, Denver</span>
+    </div>
+  </li>
+  
+  <li class="concert-row">
+    <div class="concert-row-top">
+      <span class="concert-date">Aug 2025</span>
+      <a class="concert-conductor" href="../research/2025-08-01_Poster_Boston%20University_Corrections%20to%20the%20Born-Oppenheimer%20Approximation%20in%20Classical%20Systems.pdf" target="_blank" rel="noopener">Corrections to the Born-Oppenheimer Approximation in Classical Systems<span class="pdf-badge">PDF</span></a>
+      <span class="concert-venue">Poster · Boston University</span>
+    </div>
+  </li>
+  
+  
+</ul>
+
+
+
+
+
+    </div>
+  </main>
+
+  <footer>
+    <span>Karim Ramy Aziz 2026</span>
+    <span>Boston University</span>
+  </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    if (window.renderMathInElement) {
+      renderMathInElement(document.body, {
+        delimiters: [
+          {left: "$$", right: "$$", display: true},
+          {left: "$", right: "$", display: false},
+          {left: "\\(", right: "\\)", display: false},
+          {left: "\\[", right: "\\]", display: true}
+        ]
+      });
+    }
+  });
+</script>
+</body>
+</html>

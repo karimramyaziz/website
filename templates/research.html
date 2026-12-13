@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="intro-block">
+  <h1>{{ S.research_tab }}</h1>
+  <p>{{ S.research_desc }}</p>
+</div>
+
+<div class="group-heading">{{ S.projects_heading }}</div>
+{% if research_rows or legacy_projects %}
+<ul class="concert-list">
+  {% for r in research_rows %}
+  <li class="concert-row">
+    <div class="concert-row-top">
+      <span class="concert-date">{{ r.date }}</span>
+      <a class="concert-conductor" href="{{ r.href }}" target="_blank" rel="noopener">{{ r.title }}<span class="pdf-badge">PDF</span></a>
+      <span class="concert-venue">{{ r.kind }}{% if r.kind and r.place %} · {% endif %}{{ r.place }}</span>
+    </div>
+  </li>
+  {% endfor %}
+  {% for p in legacy_projects %}
+  <li class="concert-row">
+    <div class="concert-row-top">
+      <span class="concert-date">{{ p.date }}</span>
+      <a class="concert-conductor" href="{{ p.href }}" target="_blank" rel="noopener">{{ p.title }}<span class="pdf-badge">PDF</span></a>
+      <span class="concert-venue"></span>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty-state">{{ S.no_projects }}</p>
+{% endif %}
+
+{% if notes %}
+<div class="group-heading">{{ S.notes_heading }}</div>
+<ul class="toc-list">
+  {% for n in notes %}
+  <a class="toc-item" href="{{ n.href }}" target="_blank" rel="noopener">
+    <span class="meta">
+      <div class="ttl">{{ n.title }}<span class="pdf-badge">PDF</span></div>
+    </span>
+    <span class="date">{{ n.date }}</span>
+  </a>
+  {% endfor %}
+</ul>
+{% endif %}
+
+{% endblock %}
