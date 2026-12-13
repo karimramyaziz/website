@@ -1,5 +1,5 @@
 ---
-title: Karim Aziz.
+title: Karim Ramy Aziz
 ---
 <figure class="photo float-right">
   <img src="images/profile.png" alt="In den Schweizer Alpen">
@@ -7,6 +7,6 @@ title: Karim Aziz.
 </figure>
 Ich bin ein ägyptisch-amerikanischer Mathematik- und Physikstudent an der Boston University.
 
-Meine Interessen reichen von der Zahlentheorie über die theoretische Physik der kondensierten Materie bis zur Eichtheorie.
+Meine Interessen reichen von der Zahlentheorie über die Eichtheorie bis zu chaotischen Systemen.
 
 In meiner Freizeit spiele ich außerdem Klavier, komponiere Musik und spiele Schach.

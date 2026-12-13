@@ -1,5 +1,5 @@
 <div class="cv-header">
-  <div class="cv-name">Karim Aziz</div>
+  <div class="cv-name">Karim Ramy Aziz</div>
   <div class="cv-contact">kraziz@bu.edu &nbsp;·&nbsp; +1 (858) 280-9202 &nbsp;·&nbsp; <a href="https://linkedin.com/in/karimramyaziz" target="_blank" rel="noopener">linkedin.com/in/karimramyaziz</a></div>
 </div>
 <hr class="cv-rule">

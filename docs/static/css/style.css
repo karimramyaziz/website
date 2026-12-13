@@ -669,3 +669,31 @@ html[dir="rtl"] .concert-program { margin-left: 0; margin-right: 78px; }
   html[dir="rtl"] .concert-venue { text-align: right; }
   html[dir="rtl"] .concert-program { margin-right: 0; }
 }
+
+/* ---------- Improvisations (audio) ---------- */
+.improv-list { list-style: none; margin: 0; padding: 0; }
+.improv-row {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.improv-top {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 14.5px;
+  margin-bottom: 8px;
+}
+.improv-title { color: var(--ink); font-weight: 600; }
+.improv-date {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.improv-audio {
+  display: block;
+  width: 100%;
+  height: 36px;
+  color-scheme: dark;
+}

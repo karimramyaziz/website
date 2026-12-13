@@ -69,7 +69,7 @@ OUT_ROOT = {"en": OUT, "fr": os.path.join(OUT, "fr"), "de": os.path.join(OUT, "d
 TEXT_DIR = {"en": "ltr", "fr": "ltr", "de": "ltr", "ar": "rtl"}
 
 SITE = {
-    "name": "Karim Aziz",
+    "name": "Karim Ramy Aziz",
     "description": "Course notes, research, and projects in mathematics and physics.",
 }
 
@@ -97,8 +97,12 @@ STRINGS = {
         "no_projects": "Coming soon.",
         "music_eyebrow": "Music",
         "music_title": "Music",
-        "music_desc": "What I'm currently listening to, and a running list of concerts I've been to.",
+        "music_desc": "What I'm currently listening to, my improvisations, and the concerts I've given and attended this season.",
         "recordings_heading": "Currently Listening",
+        "improvisations_heading": "Improvisations",
+        "concerts_given_heading": "Concerts Given This 2026/2027 Season",
+        "no_improvisations": "Coming soon.",
+        "no_concerts_given": "Coming soon.",
         "concerts_heading": "Concerts Attended This 2026/2027 Season",
         "no_recordings": "Coming soon.",
         "no_concerts": "Coming soon.",
@@ -123,8 +127,12 @@ STRINGS = {
         "no_projects": "Bientôt disponible.",
         "music_eyebrow": "Musique",
         "music_title": "Musique",
-        "music_desc": "Ce que j'écoute en ce moment, et une liste des concerts auxquels j'ai assisté.",
+        "music_desc": "Ce que j'écoute en ce moment, mes improvisations, et les concerts que j'ai donnés et auxquels j'ai assisté cette saison.",
         "recordings_heading": "Écoute actuelle",
+        "improvisations_heading": "Improvisations",
+        "concerts_given_heading": "Concerts donnés cette saison 2026/2027",
+        "no_improvisations": "Bientôt disponible.",
+        "no_concerts_given": "Bientôt disponible.",
         "concerts_heading": "Concerts de la saison 2026/2027",
         "no_recordings": "Bientôt disponible.",
         "no_concerts": "Bientôt disponible.",
@@ -149,8 +157,12 @@ STRINGS = {
         "no_projects": "Demnächst verfügbar.",
         "music_eyebrow": "Musik",
         "music_title": "Musik",
-        "music_desc": "Was ich gerade höre, und eine laufende Liste der Konzerte, die ich besucht habe.",
+        "music_desc": "Was ich gerade höre, meine Improvisationen und die Konzerte, die ich in dieser Saison gegeben und besucht habe.",
         "recordings_heading": "Aktuell gehört",
+        "improvisations_heading": "Improvisationen",
+        "concerts_given_heading": "Gegebene Konzerte der Saison 2026/2027",
+        "no_improvisations": "Demnächst verfügbar.",
+        "no_concerts_given": "Demnächst verfügbar.",
         "concerts_heading": "Besuchte Konzerte der Saison 2026/2027",
         "no_recordings": "Demnächst verfügbar.",
         "no_concerts": "Demnächst verfügbar.",
@@ -177,6 +189,10 @@ STRINGS = {
         "music_title": "الموسيقى",
         "music_desc": "ما أستمع إليه حاليًا، وقائمة مستمرة بالحفلات الموسيقية التي حضرتها.",
         "recordings_heading": "أستمع إليه الآن",
+        "improvisations_heading": "ارتجالات",
+        "concerts_given_heading": "الحفلات التي قدّمتها هذا الموسم 2026/2027",
+        "no_improvisations": "قريبًا.",
+        "no_concerts_given": "قريبًا.",
         "concerts_heading": "الحفلات الموسيقية التي حضرتها هذا الموسم 2026/2027",
         "no_recordings": "قريبًا.",
         "no_concerts": "قريبًا.",
@@ -227,6 +243,39 @@ def read_pdfs(folder):
         })
     items.sort(key=lambda n: (n["date_obj"] is None, n["date_obj"] or datetime.min, n["title"]), reverse=True)
     return items
+
+
+AUDIO_EXTS = (".mp3", ".m4a", ".wav", ".aac", ".ogg", ".flac")
+
+
+def read_audio(folder):
+    """Scan a folder of audio files (improvisations). Same filename rule as
+    PDFs: "2026-12-12_Improvisation-in-D-minor.m4a" gives a date and title."""
+    items = []
+    if not os.path.isdir(folder):
+        return items
+    for fname in sorted(os.listdir(folder)):
+        if not fname.lower().endswith(AUDIO_EXTS):
+            continue
+        stem = os.path.splitext(fname)[0]
+        m = DATE_PREFIX_RE.match(stem)
+        date_obj = None
+        title_slug = stem
+        if m:
+            try:
+                date_obj = datetime.strptime(m.group(1), "%Y-%m-%d")
+                title_slug = m.group(2) or stem
+            except ValueError:
+                pass
+        items.append({
+            "fname": fname, "title": re.sub(r"[_\-]+", " ", title_slug).strip(), "date_obj": date_obj,
+            "ext": os.path.splitext(fname)[1].lower(),
+        })
+    items.sort(key=lambda n: (n["date_obj"] is None, n["date_obj"] or datetime.min, n["title"]), reverse=True)
+    return items
+
+
+AUDIO_MIME = {".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".wav": "audio/wav", ".aac": "audio/aac", ".ogg": "audio/ogg", ".flac": "audio/flac"}
 
 
 def read_recordings(yaml_path, out_covers_dir, content_music_dir):
@@ -288,6 +337,7 @@ def read_concerts(csv_path):
                 "date_obj": date_obj,
                 "date": date_obj.strftime("%-d %b") if date_obj else date_raw,
                 "year": date_obj.strftime("%Y") if date_obj else "",
+                "title": (row.get("title") or "").strip(),
                 "conductor": (row.get("conductor") or "").strip(),
                 "orchestra": (row.get("orchestra") or "").strip(),
                 "program": (row.get("program") or "").strip(),
@@ -379,6 +429,12 @@ def build():
         os.path.join(OUT, "music", "covers"),
         music_content_dir,
     )
+
+    improvisations = read_audio(os.path.join(music_content_dir, "improvisations"))
+    for a in improvisations:
+        a["abs_path"] = os.path.join(OUT, "music", "improvisations", a["fname"])
+        os.makedirs(os.path.dirname(a["abs_path"]), exist_ok=True)
+        shutil.copy2(os.path.join(music_content_dir, "improvisations", a["fname"]), a["abs_path"])
 
     def base_ctx(out_path, lang, active, rel_page, page_title="", page_description=""):
         S = STRINGS[lang]
@@ -476,6 +532,18 @@ def build():
             } for c in concerts_by_year[y]],
         } for y in concert_years]
 
+        concerts_given = [{
+            "date": c["date"], "title": c["title"] or ", ".join(x for x in (c["conductor"], c["orchestra"]) if x),
+            "program_lines": re.split(r"\s*[;؛]\s*", c["program"]) if c["program"] else [],
+            "venue": c["venue"], "link": c["link"],
+        } for c in read_concerts(os.path.join(music_content_dir, f"concerts_given.{lang}.csv"))]
+        improv_ctx = [{
+            "title": a["title"],
+            "date": a["date_obj"].strftime("%-d %b %Y") if a["date_obj"] else "",
+            "href": href(music_out, a["abs_path"]),
+            "mime": AUDIO_MIME.get(a["ext"], ""),
+        } for a in improvisations]
+
         ctx = base_ctx(music_out, lang, "music", "music.html", page_title=S["music_title"], page_description=S["music_desc"])
         ctx.update({
             "eyebrow": S["music_eyebrow"],
@@ -483,6 +551,8 @@ def build():
             "recordings": recordings_ctx,
             "concert_groups": concert_groups,
             "concert_count": len(concerts),
+            "improvisations": improv_ctx,
+            "concerts_given": concerts_given,
         })
         write(music_out, env.get_template("music.html").render(**ctx))
 

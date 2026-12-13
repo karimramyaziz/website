@@ -33,6 +33,49 @@
 <p class="empty-state">{{ S.no_recordings }}</p>
 {% endif %}
 
+<div class="group-heading">{{ S.improvisations_heading }}</div>
+{% if improvisations %}
+<ul class="improv-list">
+  {% for a in improvisations %}
+  <li class="improv-row">
+    <div class="improv-top">
+      <span class="improv-title">{{ a.title }}</span>
+      {% if a.date %}<span class="improv-date">{{ a.date }}</span>{% endif %}
+    </div>
+    <audio class="improv-audio" controls preload="metadata"><source src="{{ a.href }}"{% if a.mime %} type="{{ a.mime }}"{% endif %}></audio>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty-state">{{ S.no_improvisations }}</p>
+{% endif %}
+
+<div class="group-heading">{{ S.concerts_given_heading }}</div>
+{% if concerts_given %}
+<ul class="concert-list">
+  {% for row in concerts_given %}
+  <li class="concert-row">
+    <div class="concert-row-top">
+      <span class="concert-date">{{ row.date }}</span>
+      {% if row.link %}
+      <a class="concert-conductor" href="{{ row.link }}" target="_blank" rel="noopener">{{ row.title }}</a>
+      {% else %}
+      <span class="concert-conductor">{{ row.title }}</span>
+      {% endif %}
+      <span class="concert-venue">{{ row.venue }}</span>
+    </div>
+    <div class="concert-program">
+      {% for piece in row.program_lines %}
+      <div class="concert-piece">{{ piece }}</div>
+      {% endfor %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty-state">{{ S.no_concerts_given }}</p>
+{% endif %}
+
 <div class="group-heading">{{ S.concerts_heading }} {% if concert_count %}<span class="concert-count">({{ concert_count }})</span>{% endif %}</div>
 {% if concert_groups %}
 {% for group in concert_groups %}

@@ -2,6 +2,16 @@
 <html lang="{{ lang }}" dir="{{ text_dir }}">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" type="image/png" data-seasonal href="{{ css_href | replace('css/style.css', 'favicon-winter.png') }}">
+<script>
+(function () {
+  var m = new Date().getMonth();
+  var season = (m === 11 || m <= 1) ? "winter" : (m <= 4) ? "spring" : (m <= 7) ? "summer" : "fall";
+  document.querySelectorAll("link[data-seasonal]").forEach(function (l) {
+    l.href = l.getAttribute("href").replace("winter", season);
+  });
+})();
+</script>
 <script>
 (function () {
   var month = new Date().getMonth(); // 0 = Jan ... 11 = Dec
