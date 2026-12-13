@@ -378,6 +378,9 @@ def page_href(out_path, target_abs_path):
     return rel
 
 
+CSS_VERSION = ""
+
+
 def build():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -397,6 +400,13 @@ def build():
             shutil.copytree(os.path.join(CONTENT, "images"), os.path.join(OUT_ROOT[lang_code], "images"))
 
     year = datetime.now().year
+
+    # A fingerprint of style.css, added to its link as ?v=... so browsers
+    # fetch the new stylesheet as soon as it changes instead of using an old saved copy.
+    import hashlib
+    global CSS_VERSION
+    with open(os.path.join(STATIC, "css", "style.css"), "rb") as f:
+        CSS_VERSION = hashlib.md5(f.read()).hexdigest()[:8]
 
     # ---- notes & projects: PDFs, language-independent, copied once ----
     notes_by_subject = {}
@@ -455,7 +465,7 @@ def build():
             "site": SITE, "year": year, "S": S, "lang": lang, "active": active,
             "text_dir": TEXT_DIR[lang],
             "page_title": page_title, "page_description": page_description or SITE["description"],
-            "css_href": href(out_path, os.path.join(OUT, "static", "css", "style.css")),
+            "css_href": href(out_path, os.path.join(OUT, "static", "css", "style.css")) + "?v=" + CSS_VERSION,
             "home_href": page_href(out_path, os.path.join(out_root, "index.html")),
             "cv_href": page_href(out_path, os.path.join(out_root, "cv.html")),
             "math_href": page_href(out_path, os.path.join(out_root, "math.html")),
