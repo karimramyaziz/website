@@ -5,7 +5,7 @@ title: Karim Ramy Aziz
   <img src="images/profile.png" alt="Dans les Alpes suisses">
   <figcaption>Dans les Alpes suisses.</figcaption>
 </figure>
-Je suis un étudiant égypto-américain en mathématiques et en physique à l'Université de Boston.
+Je suis un étudiant égypto-américain en mathématiques et en physique à Boston University.
 
 Mes intérêts vont de la théorie des nombres aux systèmes chaotiques, en passant par la théorie de jauge.
 

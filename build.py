@@ -112,7 +112,7 @@ STRINGS = {
     },
     "fr": {
         "lang_label": "FR", "other_lang_label": "EN",
-        "site_tagline": "Université de Boston",
+        "site_tagline": "Boston University",
         "research_tab": "Recherche", "research_desc": "Affiches et exposés issus de mes recherches en mathématiques et en physique.", "kinds": {"poster": "Poster", "talk": "Exposé"}, "home": "Accueil", "cv": "CV", "math_tab": "Mathématiques", "physics_tab": "Physique", "music_tab": "Musique",
         "subject_label": {"math": "Mathématiques", "physics": "Physique"},
         "subject_desc": {
@@ -138,7 +138,7 @@ STRINGS = {
         "no_recordings": "Bientôt disponible.",
         "no_concerts": "Bientôt disponible.",
         "footer_built": "généré avec un petit générateur de site",
-        "footer_school": "Université de Boston",
+        "footer_school": "Boston University",
     },
     "de": {
         "lang_label": "DE",
