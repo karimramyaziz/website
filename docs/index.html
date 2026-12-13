@@ -2,16 +2,8 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<link rel="icon" type="image/png" data-seasonal href="static/favicon-winter.png?v=e812559d">
-<script>
-(function () {
-  var m = new Date().getMonth();
-  var season = (m === 11 || m <= 1) ? "winter" : (m <= 4) ? "spring" : (m <= 7) ? "summer" : "fall";
-  document.querySelectorAll("link[data-seasonal]").forEach(function (l) {
-    l.href = l.getAttribute("href").replace("winter", season);
-  });
-})();
-</script>
+<link rel="icon" type="image/svg+xml" href="static/favicon.svg?v=e812559d">
+<link rel="icon" type="image/png" href="static/favicon.png?v=e812559d">
 <script>
 (function () {
   var month = new Date().getMonth(); // 0 = Jan ... 11 = Dec
