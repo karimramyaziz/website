@@ -1,5 +1,9 @@
-Drop audio files (.mp3, .m4a, .wav, .aac, .ogg, .flac) in this folder, then run python3 build.py.
+Drop audio files (.m4a, .mp3, .wav, .aac, .ogg, .flac) in this folder, then run python3 build.py.
 
-Name them like:  2026-12-12_Improvisation in D minor.m4a
-The date before the underscore is shown next to the title; the rest of the name is the title, exactly as you typed it.
-Newest appears first. Keep files under ~50 MB each (GitHub's limit is 100 MB); .m4a or .mp3 keeps them small.
+Name them:  DATE_PLACE_TITLE.m4a
+  e.g.      2026-12-06_Boston_B-flat minor.m4a
+            2026-09-30_Boston_E major (in the style of Brahms).m4a
+
+The date and place show beside the title; the title appears exactly as typed.
+The place is optional: 2026-12-06_B-flat minor.m4a also works.
+Newest appears first. Keep files small (.m4a or .mp3); GitHub refuses files over 100 MB.

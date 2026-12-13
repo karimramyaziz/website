@@ -48,6 +48,7 @@ MUSIC TAB:
 import os
 import re
 import shutil
+import urllib.parse
 from datetime import datetime
 
 import frontmatter
@@ -249,8 +250,10 @@ AUDIO_EXTS = (".mp3", ".m4a", ".wav", ".aac", ".ogg", ".flac")
 
 
 def read_audio(folder):
-    """Scan a folder of audio files (improvisations). Same filename rule as
-    PDFs: "2026-12-12_Improvisation-in-D-minor.m4a" gives a date and title."""
+    """Scan a folder of audio files (improvisations). Name them
+    "DATE_PLACE_TITLE.m4a", e.g. "2026-12-06_Boston_B-flat minor.m4a".
+    The place is optional ("2026-12-06_B-flat minor.m4a" works too).
+    The title is shown exactly as typed."""
     items = []
     if not os.path.isdir(folder):
         return items
@@ -258,17 +261,20 @@ def read_audio(folder):
         if not fname.lower().endswith(AUDIO_EXTS):
             continue
         stem = os.path.splitext(fname)[0]
-        m = DATE_PREFIX_RE.match(stem)
-        date_obj = None
-        title_slug = stem
+        date_obj, place, title = None, "", stem
+        m = re.match(r"^(\d{4}-\d{2}-\d{2})_(.*)$", stem)
         if m:
             try:
                 date_obj = datetime.strptime(m.group(1), "%Y-%m-%d")
-                title_slug = m.group(2) or stem
+                parts = m.group(2).split("_", 1)
+                if len(parts) == 2:
+                    place, title = parts[0].strip(), parts[1].strip()
+                else:
+                    title = parts[0].strip()
             except ValueError:
                 pass
         items.append({
-            "fname": fname, "title": re.sub(r"[_\-]+", " ", title_slug).strip(), "date_obj": date_obj,
+            "fname": fname, "title": title, "place": place, "date_obj": date_obj,
             "ext": os.path.splitext(fname)[1].lower(),
         })
     items.sort(key=lambda n: (n["date_obj"] is None, n["date_obj"] or datetime.min, n["title"]), reverse=True)
@@ -539,8 +545,8 @@ def build():
         } for c in read_concerts(os.path.join(music_content_dir, f"concerts_given.{lang}.csv"))]
         improv_ctx = [{
             "title": a["title"],
-            "date": a["date_obj"].strftime("%-d %b %Y") if a["date_obj"] else "",
-            "href": href(music_out, a["abs_path"]),
+            "date": " · ".join(x for x in (a["date_obj"].strftime("%-d %b %Y") if a["date_obj"] else "", a["place"]) if x),
+            "href": urllib.parse.quote(href(music_out, a["abs_path"])),
             "mime": AUDIO_MIME.get(a["ext"], ""),
         } for a in improvisations]
 
