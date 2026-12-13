@@ -671,29 +671,55 @@ html[dir="rtl"] .concert-program { margin-left: 0; margin-right: 78px; }
 }
 
 /* ---------- Improvisations (audio) ---------- */
-.improv-list { list-style: none; margin: 0; padding: 0; }
-.improv-row {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--rule);
-}
-.improv-top {
+.improv-player {
   display: flex;
-  gap: 16px;
-  align-items: baseline;
-  justify-content: space-between;
-  font-size: 14.5px;
-  margin-bottom: 8px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+  margin-left: 78px;
 }
-.improv-title { color: var(--ink); font-weight: 600; }
-.improv-date {
+.improv-play {
+  width: 28px; height: 28px;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color .15s, border-color .15s;
+}
+.improv-play:hover, .improv-player.playing .improv-play { color: var(--accent); border-color: var(--accent); }
+.improv-play svg { width: 11px; height: 11px; }
+.improv-play .icon-pause { display: none; }
+.improv-player.playing .icon-play { display: none; }
+.improv-player.playing .icon-pause { display: block; }
+.improv-track {
+  flex: 1;
+  height: 16px;
+  display: flex; align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+.improv-track::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%;
+  height: 2px; margin-top: -1px; background: var(--rule);
+}
+.improv-fill {
+  position: relative;
+  height: 2px; width: 0;
+  background: var(--accent);
+}
+.improv-track:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.improv-time {
   font-family: var(--mono);
-  font-size: 12px;
-  color: var(--accent);
+  font-size: 11.5px;
+  color: var(--muted);
+  min-width: 84px;
+  text-align: right;
   white-space: nowrap;
 }
-.improv-audio {
-  display: block;
-  width: 100%;
-  height: 36px;
-  color-scheme: dark;
+@media (max-width: 620px) {
+  .improv-player { margin-left: 0; margin-top: 8px; }
 }

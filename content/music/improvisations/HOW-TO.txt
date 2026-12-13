@@ -1,8 +1,8 @@
 Drop audio files (.m4a, .mp3, .wav, .aac, .ogg, .flac) in this folder, then run python3 build.py.
 
 Name them:  DATE_PLACE_TITLE.m4a
-  e.g.      2026-12-06_Boston_B-flat minor.m4a
-            2026-09-30_Boston_E major (in the style of Brahms).m4a
+  e.g.      2026-12-06_Boston_Intermezzo in B-flat minor.m4a
+            2026-09-30_Boston_Intermezzo in E major.m4a
 
 The date and place show beside the title; the title appears exactly as typed.
 The place is optional: 2026-12-06_B-flat minor.m4a also works.

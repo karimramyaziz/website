@@ -135,22 +135,44 @@
 
 <div class="group-heading">Improvisations</div>
 
-<ul class="improv-list">
+<ul class="concert-list improv-list">
   
-  <li class="improv-row">
-    <div class="improv-top">
-      <span class="improv-title">B-flat minor</span>
-      <span class="improv-date">6 Dec 2026 · Boston</span>
+  <li class="concert-row improv-row">
+    <div class="concert-row-top">
+      <span class="concert-date">6 Dec</span>
+      <span class="concert-conductor">Intermezzo in B-flat minor</span>
+      <span class="concert-venue">Boston</span>
     </div>
-    <audio class="improv-audio" controls preload="metadata"><source src="../music/improvisations/2026-12-06_Boston_B-flat%20minor.m4a" type="audio/mp4"></audio>
+    <div class="improv-player" data-src="../music/improvisations/2026-12-06_Boston_Intermezzo%20in%20B-flat%20minor.m4a">
+      <button type="button" class="improv-play" aria-label="Play Intermezzo in B-flat minor">
+        <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+        <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>
+      </button>
+      <div class="improv-track" role="slider" tabindex="0" aria-label="Seek Intermezzo in B-flat minor" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="improv-fill"></div>
+      </div>
+      <span class="improv-time"></span>
+      <audio preload="metadata" src="../music/improvisations/2026-12-06_Boston_Intermezzo%20in%20B-flat%20minor.m4a"></audio>
+    </div>
   </li>
   
-  <li class="improv-row">
-    <div class="improv-top">
-      <span class="improv-title">E major (in the style of Brahms)</span>
-      <span class="improv-date">30 Sep 2026 · Boston</span>
+  <li class="concert-row improv-row">
+    <div class="concert-row-top">
+      <span class="concert-date">30 Sep</span>
+      <span class="concert-conductor">Intermezzo in E major</span>
+      <span class="concert-venue">Boston</span>
     </div>
-    <audio class="improv-audio" controls preload="metadata"><source src="../music/improvisations/2026-09-30_Boston_E%20major%20%28in%20the%20style%20of%20Brahms%29.m4a" type="audio/mp4"></audio>
+    <div class="improv-player" data-src="../music/improvisations/2026-09-30_Boston_Intermezzo%20in%20E%20major.m4a">
+      <button type="button" class="improv-play" aria-label="Play Intermezzo in E major">
+        <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+        <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>
+      </button>
+      <div class="improv-track" role="slider" tabindex="0" aria-label="Seek Intermezzo in E major" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="improv-fill"></div>
+      </div>
+      <span class="improv-time"></span>
+      <audio preload="metadata" src="../music/improvisations/2026-09-30_Boston_Intermezzo%20in%20E%20major.m4a"></audio>
+    </div>
   </li>
   
 </ul>
@@ -289,6 +311,42 @@
 </ul>
 
 
+
+<script>
+(function () {
+  function fmt(t) { if (!isFinite(t)) return "0:00"; t = Math.floor(t); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); }
+  var players = document.querySelectorAll(".improv-player");
+  players.forEach(function (pl) {
+    var audio = pl.querySelector("audio"), btn = pl.querySelector(".improv-play"),
+        track = pl.querySelector(".improv-track"), fill = pl.querySelector(".improv-fill"),
+        time = pl.querySelector(".improv-time");
+    audio.addEventListener("loadedmetadata", function () { time.textContent = fmt(audio.duration); });
+    audio.addEventListener("timeupdate", function () {
+      var pct = audio.duration ? audio.currentTime / audio.duration * 100 : 0;
+      fill.style.width = pct + "%"; track.setAttribute("aria-valuenow", Math.round(pct));
+      time.textContent = fmt(audio.currentTime) + " / " + fmt(audio.duration);
+    });
+    audio.addEventListener("play", function () { pl.classList.add("playing"); });
+    audio.addEventListener("pause", function () { pl.classList.remove("playing"); });
+    audio.addEventListener("ended", function () { pl.classList.remove("playing"); });
+    btn.addEventListener("click", function () {
+      if (audio.paused) {
+        document.querySelectorAll(".improv-player audio").forEach(function (o) { if (o !== audio) o.pause(); });
+        audio.play();
+      } else { audio.pause(); }
+    });
+    function seek(clientX) {
+      var r = track.getBoundingClientRect();
+      if (audio.duration) audio.currentTime = Math.min(Math.max((clientX - r.left) / r.width, 0), 1) * audio.duration;
+    }
+    track.addEventListener("click", function (e) { seek(e.clientX); });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") audio.currentTime = Math.min(audio.currentTime + 5, audio.duration || 0);
+      if (e.key === "ArrowLeft") audio.currentTime = Math.max(audio.currentTime - 5, 0);
+    });
+  });
+})();
+</script>
 
 
     </div>

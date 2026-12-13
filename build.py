@@ -545,7 +545,8 @@ def build():
         } for c in read_concerts(os.path.join(music_content_dir, f"concerts_given.{lang}.csv"))]
         improv_ctx = [{
             "title": a["title"],
-            "date": " · ".join(x for x in (a["date_obj"].strftime("%-d %b %Y") if a["date_obj"] else "", a["place"]) if x),
+            "date": a["date_obj"].strftime("%-d %b") if a["date_obj"] else "",
+            "place": a["place"],
             "href": urllib.parse.quote(href(music_out, a["abs_path"])),
             "mime": AUDIO_MIME.get(a["ext"], ""),
         } for a in improvisations]
