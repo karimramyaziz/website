@@ -281,6 +281,38 @@ def read_audio(folder):
     return items
 
 
+KEY_RE = re.compile(r"\bin ([A-G])(-flat|-sharp)? (major|minor)\b")
+FR_NOTES = {"C": "ut", "D": "ré", "E": "mi", "F": "fa", "G": "sol", "A": "la", "B": "si"}
+DE_FLATS = {"B": "B", "E": "Es", "A": "As"}
+
+
+def translate_key(title, lang):
+    """Translate a key in an English title, e.g. "Intermezzo in B-flat minor"
+    becomes "Intermezzo en si bémol mineur" (FR) and "Intermezzo b-Moll" (DE)."""
+    def fr(m):
+        note, acc, mode = m.groups()
+        acc_fr = {"-flat": " bémol", "-sharp": " dièse"}.get(acc, "")
+        return f"en {FR_NOTES[note]}{acc_fr} {'majeur' if mode == 'major' else 'mineur'}"
+
+    def de(m):
+        note, acc, mode = m.groups()
+        if acc == "-flat":
+            name = DE_FLATS.get(note, note + "es")
+        elif acc == "-sharp":
+            name = note + "is"
+        else:
+            name = "H" if note == "B" else note
+        if mode == "minor":
+            return f"{name.lower()}-Moll"
+        return f"{name}-Dur"
+
+    if lang == "fr":
+        return KEY_RE.sub(fr, title)
+    if lang == "de":
+        return KEY_RE.sub(de, title)
+    return title
+
+
 AUDIO_MIME = {".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".wav": "audio/wav", ".aac": "audio/aac", ".ogg": "audio/ogg", ".flac": "audio/flac"}
 
 
@@ -554,7 +586,7 @@ def build():
             "venue": c["venue"], "link": c["link"],
         } for c in read_concerts(os.path.join(music_content_dir, f"concerts_given.{lang}.csv"))]
         improv_ctx = [{
-            "title": a["title"],
+            "title": translate_key(a["title"], lang),
             "date": a["date_obj"].strftime("%-d %b") if a["date_obj"] else "",
             "place": a["place"],
             "href": urllib.parse.quote(href(music_out, a["abs_path"])),

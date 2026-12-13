@@ -711,6 +711,19 @@ html[dir="rtl"] .concert-program { margin-left: 0; margin-right: 78px; }
   height: 2px; width: 0;
   background: var(--accent);
 }
+.improv-track { touch-action: none; }
+.improv-thumb {
+  position: absolute;
+  top: 50%; left: 0;
+  width: 10px; height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--accent);
+  transition: transform .12s;
+}
+.improv-track:hover .improv-thumb,
+.improv-player.dragging .improv-thumb { transform: scale(1.35); }
+.improv-player.dragging .improv-track { cursor: grabbing; }
 .improv-track:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
 .improv-time {
   font-family: var(--mono);

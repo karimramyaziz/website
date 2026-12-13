@@ -52,6 +52,7 @@
       </button>
       <div class="improv-track" role="slider" tabindex="0" aria-label="Seek {{ a.title }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <div class="improv-fill"></div>
+        <div class="improv-thumb"></div>
       </div>
       <span class="improv-time"></span>
       <audio preload="metadata" src="{{ a.href }}"></audio>
@@ -128,9 +129,14 @@
         track = pl.querySelector(".improv-track"), fill = pl.querySelector(".improv-fill"),
         time = pl.querySelector(".improv-time");
     audio.addEventListener("loadedmetadata", function () { time.textContent = fmt(audio.duration); });
+    var thumb = pl.querySelector(".improv-thumb"), dragging = false;
+    function show(pct) {
+      fill.style.width = pct + "%"; thumb.style.left = pct + "%";
+      track.setAttribute("aria-valuenow", Math.round(pct));
+    }
     audio.addEventListener("timeupdate", function () {
-      var pct = audio.duration ? audio.currentTime / audio.duration * 100 : 0;
-      fill.style.width = pct + "%"; track.setAttribute("aria-valuenow", Math.round(pct));
+      if (dragging) return;
+      show(audio.duration ? audio.currentTime / audio.duration * 100 : 0);
       time.textContent = fmt(audio.currentTime) + " / " + fmt(audio.duration);
     });
     audio.addEventListener("play", function () { pl.classList.add("playing"); });
@@ -142,11 +148,34 @@
         audio.play();
       } else { audio.pause(); }
     });
-    function seek(clientX) {
+    function fraction(clientX) {
       var r = track.getBoundingClientRect();
-      if (audio.duration) audio.currentTime = Math.min(Math.max((clientX - r.left) / r.width, 0), 1) * audio.duration;
+      return Math.min(Math.max((clientX - r.left) / r.width, 0), 1);
     }
-    track.addEventListener("click", function (e) { seek(e.clientX); });
+    track.addEventListener("pointerdown", function (e) {
+      if (!audio.duration) return;
+      dragging = true;
+      pl.classList.add("dragging");
+      track.setPointerCapture(e.pointerId);
+      var f = fraction(e.clientX);
+      show(f * 100);
+      time.textContent = fmt(f * audio.duration) + " / " + fmt(audio.duration);
+      e.preventDefault();
+    });
+    track.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var f = fraction(e.clientX);
+      show(f * 100);
+      time.textContent = fmt(f * audio.duration) + " / " + fmt(audio.duration);
+    });
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      pl.classList.remove("dragging");
+      audio.currentTime = fraction(e.clientX) * audio.duration;
+    }
+    track.addEventListener("pointerup", endDrag);
+    track.addEventListener("pointercancel", function () { dragging = false; pl.classList.remove("dragging"); });
     track.addEventListener("keydown", function (e) {
       if (e.key === "ArrowRight") audio.currentTime = Math.min(audio.currentTime + 5, audio.duration || 0);
       if (e.key === "ArrowLeft") audio.currentTime = Math.max(audio.currentTime - 5, 0);
