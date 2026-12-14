@@ -749,4 +749,5 @@ footer > :last-child { justify-self: end; }
 @media (max-width: 620px) {
   footer { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   footer > :last-child { justify-self: center; }
+  footer > [aria-hidden="true"] { display: none; }
 }
